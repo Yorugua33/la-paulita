@@ -1,4 +1,4 @@
-# La Paulita: cómo publicarla con mapa real y GPS
+# La Pauli: cómo publicarla con mapa real y GPS
 
 ## 1. Crear la base de datos (Firebase, gratis)
 1. Entrá a https://console.firebase.google.com y creá un proyecto llamado "la-paulita".
@@ -28,3 +28,8 @@ Abrí `index.html` con el Bloc de notas y buscá estas dos líneas cerca del fin
 ## Notas
 - La dirección del cliente se ubica en el mapa automáticamente con OpenStreetMap. Si alguna no aparece, el seguimiento igual funciona, solo sin la casita en el mapa.
 - Si en algún momento tenés muchos pedidos por día, conviene pasar el mapa a un proveedor pago como MapTiler o Mapbox (tienen planes gratis generosos).
+
+## App instalable
+- **Android / compu (Chrome):** al entrar aparece el botón *Instalar app* arriba. También desde el menú ⋮ → *Instalar app*.
+- **iPhone (Safari):** botón Compartir → *Agregar a pantalla de inicio*.
+Se abre a pantalla completa con su ícono, como una app normal.
