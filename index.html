@@ -95,7 +95,7 @@ input{width:100%;padding:.7rem;border-radius:12px;border:1px solid var(--bd);bac
 const firebaseConfig={apiKey:"",authDomain:"",projectId:"",appId:""};
 // 2) UBICACIÓN DEL LOCAL (latitud, longitud). Cambiala por la real.
 const LOCAL=[-37.1099,-56.8566];
-firebase.initializeApp(firebaseConfig);const db=firebase.firestore(),auth=firebase.auth(),OR=db.collection("orders");
+let db,auth,OR,FB_OK=false;try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();OR=db.collection("orders");FB_OK=true}catch(e){console.error("Firebase:",e)}
 const M=[["Pizza muzza y pepperoni","Muzza fundida, pepperoni y orégano","🍕",10500,"#e85d3a","pizza"],["Hamburguesa doble","Doble carne, doble cheddar y pan brioche","🍔",11200,"#f4a261","burger"],["Chivito al plato","Dos lomos, jamón, huevo frito, morrón, papas y ensalada rusa","🥩",14800,"#bc4749","chivplato"],["Chivito en pan","Lomo, jamón, muzza, huevo, lechuga, tomate y aceitunas","🥩",12900,"#bc4749","chivpan"],["Sándwich de lomito","Lomito en baguette, rúcula, tomate y salsa de queso","🥪",9800,"#90be6d","lomito"],["Sándwiches de miga x6","Jamón, queso, huevo y morrón","🥪",7200,"#e9c46a","miga"],["Empanadas x6","Carne cortada a cuchillo","🥟",7800,"#d4a373","empa"],["Papas fritas","Porción grande, crocantes","🍟",4500,"#ffb703","papas"],["Combo para eventos","Empanadas, hamburguesas, pizzas y papas, listos para servir","🎉",45000,"#c1121f","combo"]];
 const S=[["Pedido recibido","🧾"],["Preparando ingredientes","🔪"],["En el horno y la plancha","🔥"],["Empaquetando","📦"],["En camino","🛵"],["Entregado","🏠"]],LEFT=[35,30,20,10];
 const NX={0:["Empezar a preparar",1],1:["Pasar al horno",2],2:["Listo, a empaquetar",3],3:["Retirar y salir",4],4:["Marcar entregado",5]};
@@ -112,7 +112,7 @@ $("cb").onclick=()=>$("drawer").classList.add("on");$("cl").onclick=()=>$("drawe
 $("drawer").onclick=e=>{if(e.target.id=="drawer")$("drawer").classList.remove("on")};
 function show(id){["menu","track","staff"].forEach(s=>$(s).style.display=s==id?"block":"none");scrollTo(0,0)}
 async function geocode(ad){try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ar&q="+encodeURIComponent(ad+", Pinamar, Buenos Aires"));const j=await r.json();return j[0]?[+j[0].lat,+j[0].lon]:null}catch(e){return null}}
-$("pay").onclick=async()=>{const nm=$("nm").value.trim(),ad=$("ad").value.trim(),tl=$("tl").value.trim();if(!nm||!ad||!tl){$("er").textContent="Completá nombre, dirección y teléfono.";return}
+$("pay").onclick=async()=>{if(!FB_OK){$("er").textContent="Los pedidos todavía no están activos. Falta configurar Firebase.";return}const nm=$("nm").value.trim(),ad=$("ad").value.trim(),tl=$("tl").value.trim();if(!nm||!ad||!tl){$("er").textContent="Completá nombre, dirección y teléfono.";return}
 $("pay").disabled=true;$("er").textContent="Enviando pedido…";const id="LP-"+Math.floor(10000+Math.random()*90000);
 const o={id,t:Date.now(),nm,ad,tl,items:Object.entries(cart).map(([i,q])=>q+"× "+M[i][0]),total:total(),st:0,dep:0,dest:await geocode(ad)};
 try{await OR.doc(id).set(o)}catch(e){$("er").textContent="No se pudo enviar el pedido. Revisá tu conexión y probá de nuevo.";$("pay").disabled=false;return}
@@ -129,15 +129,15 @@ $("eta").textContent=eta;$("st").textContent=(i==5?"Que lo disfrutes. Entregado 
 const pts=[LOCAL];if(o.dest){mk.home.setLatLng(o.dest).addTo(map);pts.push(o.dest)}
 if(i==4&&pos){mk.moto.setLatLng(pos).addTo(map);pts.push(pos)}else mk.moto.remove();
 map.fitBounds(pts,{padding:[50,50],maxZoom:16})}
-async function findOrder(id){id=String(id).trim().toUpperCase();if(!/^LP-\d{4,6}$/.test(id)){$("fe").textContent="Escribí el código como figura en tu pedido, por ejemplo LP-12345.";return}
+async function findOrder(id){if(!FB_OK){$("fe").textContent="El seguimiento todavía no está activo. Falta configurar Firebase.";return}id=String(id).trim().toUpperCase();if(!/^LP-\d{4,6}$/.test(id)){$("fe").textContent="Escribí el código como figura en tu pedido, por ejemplo LP-12345.";return}
 try{const s=await OR.doc(id).get();if(!s.exists){$("fe").textContent="No encontramos el pedido "+id+". Revisá el código.";return}$("fe").textContent="";sv("lp-order",id);track(id)}catch(e){$("fe").textContent="No se pudo buscar el pedido. Revisá tu conexión."}}
 $("fb").onclick=()=>findOrder($("fc").value);$("fc").onkeydown=e=>{if(e.key=="Enter")findOrder($("fc").value)};
 $("nw").onclick=()=>{if(unsub)unsub();location.hash="";show("menu")};
 // Panel del local
 $("sb").onclick=()=>{location.hash="local";show("staff")};$("bk").onclick=()=>{location.hash="";show("menu")};
-$("lb").onclick=()=>auth.signInWithEmailAndPassword($("le").value.trim(),$("lp").value).catch(()=>$("lr").textContent="Email o contraseña incorrectos.");
+$("lb").onclick=()=>!FB_OK?$("lr").textContent="Falta configurar Firebase en index.html.":auth.signInWithEmailAndPassword($("le").value.trim(),$("lp").value).catch(()=>$("lr").textContent="Email o contraseña incorrectos.");
 $("lo").onclick=()=>{stopGPS();auth.signOut()};
-auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("panels").hidden=!u;if(u&&!sq)listen();if(!u&&sq){sq();sq=null}});
+if(FB_OK)auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("panels").hidden=!u;if(u&&!sq)listen();if(!u&&sq){sq();sq=null}});
 function listen(){sq=OR.where("st","<",5).onSnapshot(q=>{const os=q.docs.map(d=>d.data()).filter(o=>NX[o.st]).sort((a,b)=>a.t-b.t);
 $("sm").textContent=os.length?os.length+" pedidos activos":"No hay pedidos activos. Los nuevos aparecen acá al instante.";
 const card=o=>`<div class="oc"><b>${esc(o.id)} · ${esc(o.nm)}</b><small>${esc((o.items||[]).join(", "))} · ${f(o.total||0)}</small><small>📍 ${esc(o.ad)} · 📞 ${esc(o.tl)}</small><small>${esc(S[o.st][0])}</small>${o.st==4?`<button class="add" data-gps="${esc(o.id)}">${watchId==o.id?"📡 Compartiendo ubicación":"Compartir mi ubicación"}</button>`:""}<button class="${o.st<3?"add":"go"}" data-id="${esc(o.id)}" data-n="${NX[o.st][1]}">${NX[o.st][0]}</button></div>`;
@@ -149,5 +149,5 @@ function stopGPS(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=
 $("panels").onclick=async e=>{const g=e.target.closest("[data-gps]");if(g){startGPS(g.dataset.gps);return}
 const b=e.target.closest("button[data-id]");if(!b)return;b.disabled=true;const n=+b.dataset.n,id=b.dataset.id,u={st:n};if(n==4)u.dep=Date.now();
 try{await OR.doc(id).update(u);if(n==4)startGPS(id);if(n==5&&watchId==id)stopGPS()}catch(er){b.disabled=false;$("sm").textContent="No se pudo actualizar el pedido. Probá de nuevo."}};
-render();const h=location.hash,hm=h.match(/^#pedido-(LP-\d{4,6})$/);if(h=="#local")show("staff");else if(hm)findOrder(hm[1]);else if(ld("lp-order"))findOrder(ld("lp-order"));
+render();if(!FB_OK)$("fe").textContent="⚠️ Falta configurar Firebase en index.html (ver LEEME.md). El menú se ve, pero todavía no se pueden hacer pedidos.";const h=location.hash,hm=h.match(/^#pedido-(LP-\d{4,6})$/);if(h=="#local")show("staff");else if(hm)findOrder(hm[1]);else if(ld("lp-order"))findOrder(ld("lp-order"));
 </script></body></html>
