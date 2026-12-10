@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /orders/{id} {
+      allow get: if true;                                   // el cliente sigue su pedido con el código
+      allow create: if request.resource.data.st == 0;       // cualquiera puede hacer un pedido nuevo
+      allow list, update, delete: if request.auth != null;  // solo el personal del local
+    }
+  }
+}
