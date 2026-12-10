@@ -92,7 +92,7 @@ input{width:100%;padding:.7rem;border-radius:12px;border:1px solid var(--bd);bac
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 // 1) PEGÁ ACÁ LA CONFIGURACIÓN DE TU PROYECTO DE FIREBASE (ver LEEME.md)
-const firebaseConfig={apiKey:"",authDomain:"",projectId:"",appId:""};
+const firebaseConfig={apiKey:"AIzaSyAFIw6XF11PZKdRe_9NvOVfA2bi6spkA9M",authDomain:"la-paulita.firebaseapp.com",projectId:"la-paulita",storageBucket:"la-paulita.firebasestorage.app",messagingSenderId:"959707570346",appId:"1:959707570346:web:4187a6025aa82ffc9170d3"};
 // 2) UBICACIÓN DEL LOCAL (latitud, longitud). Cambiala por la real.
 const LOCAL=[-37.1099,-56.8566];
 let db,auth,OR,FB_OK=false;try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();OR=db.collection("orders");FB_OK=true}catch(e){console.error("Firebase:",e)}
