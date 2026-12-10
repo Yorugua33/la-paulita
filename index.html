@@ -91,7 +91,7 @@ header{background:rgba(13,12,11,.72);backdrop-filter:blur(14px) saturate(160%);-
 .panel{background:#141210;border-left:1px solid var(--bd)}.go{border-radius:999px}
 @media(prefers-reduced-motion:reduce){.item,.ph img,.herobox img{transition:none;animation:none}}
 
-.herobox>img{filter:brightness(.75)}
+.herobox>img{filter:brightness(.75)}.herobox>img.bg{opacity:0;transition:opacity 1.8s ease}.herobox>img.bg.on{opacity:1}
 .ring3d{--z:250px;position:absolute;right:7%;top:50%;width:180px;height:235px;margin-top:-118px;perspective:1100px;z-index:1}
 .ring{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 30s linear infinite}
 .ring figure{position:absolute;inset:0;margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(233,180,76,.55);box-shadow:0 22px 45px rgba(0,0,0,.6)}
@@ -111,7 +111,7 @@ header{background:rgba(13,12,11,.72);backdrop-filter:blur(14px) saturate(160%);-
 <header><div class="logo">La <span>Pauli</span></div><div style="display:flex;gap:.5rem"><button class="cartbtn" id="ib" hidden>Instalar app</button><button class="cartbtn" id="sb">Panel del local</button><button class="cartbtn" id="cb">Carrito · 0</button></div></header>
 <main>
 <section id="menu">
-<div class="herobox"><img src="img/pizza.jpg" alt="" fetchpriority="high"><div class="ring3d" aria-hidden="true"><div class="ring" id="rg"></div></div><div class="herotx"><div class="eyebrow">Pinamar · Delivery premium</div><h1 class="hero">Recién salido del horno, <em>directo a tu puerta</em></h1><p class="sub">Pizzas, chivitos, hamburguesas y más. Pedí en segundos y seguí tu comida en vivo, desde la cocina hasta tu casa.</p><button class="cta" id="vm">Ver el menú</button></div></div>
+<div class="herobox"><img class="bg on" src="img/pizza.jpg" alt="" fetchpriority="high"><div class="ring3d" aria-hidden="true"><div class="ring" id="rg"></div></div><div class="herotx"><div class="eyebrow">Pinamar · Delivery premium</div><h1 class="hero">Recién salido del horno, <em>directo a tu puerta</em></h1><p class="sub">Pizzas, chivitos, hamburguesas y más. Pedí en segundos y seguí tu comida en vivo, desde la cocina hasta tu casa.</p><button class="cta" id="vm">Ver el menú</button></div></div>
 <div class="card" style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem"><b style="flex:1 1 100%;font:700 1.2rem Fraunces,sans-serif">¿Ya pediste? Seguí tu pedido</b><input id="fc" placeholder="Código del pedido, ej. LP-12345" style="flex:1 1 200px"><button class="add" id="fb">Seguir pedido</button><p class="err" id="fe" style="flex:1 1 100%"></p></div>
 <h2 class="sec">Nuestro menú</h2><div class="grid" id="g"></div>
 </section>
@@ -201,6 +201,8 @@ $("ib").onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 $("vm").onclick=()=>$("g").scrollIntoView({behavior:"smooth"});
 const PH=M.filter(m=>m[5]&&m[5]!="combo");$("rg").innerHTML=PH.map((m,i)=>`<figure style="transform:rotateY(${i*360/PH.length}deg) translateZ(var(--z))"><img src="img/${m[5]}.jpg" alt=""></figure>`).join("");
+(()=>{const first=document.querySelector(".herobox>img.bg"),all=[first];["chivplato","chivpan","lomito"].forEach(n=>{const i=document.createElement("img");i.className="bg";i.alt="";i.src="img/"+n+".jpg";all[all.length-1].after(i);all.push(i)});
+let k=0;setInterval(()=>{all[k].classList.remove("on");k=(k+1)%all.length;all[k].classList.add("on")},6000)})();
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 (()=>{const g=$("g");if(RM||!("IntersectionObserver" in window)){g.classList.add("shown");return}
 const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){g.classList.add("shown","anim");io.disconnect();setTimeout(()=>g.classList.remove("anim"),2500)}},{threshold:.1});io.observe(g)})();
