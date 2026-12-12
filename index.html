@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#0d0c0b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="/solymar-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rotisería Solymar"><meta name="description" content="Rotisería Solymar: pizzas, chivitos, hamburguesas y más en Pinamar. Pedí y seguí tu delivery en vivo.">
-<title>Rotisería Solymar · Pedidos y seguimiento</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#0d0c0b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="/solymar-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="La Pauli"><meta name="description" content="La Pauli: pizzas, chivitos, hamburguesas y más en Pinamar. Pedí y seguí tu delivery en vivo.">
+<title>La Pauli · Pedidos y seguimiento</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -100,18 +100,41 @@ header{background:rgba(13,12,11,.72);backdrop-filter:blur(14px) saturate(160%);-
 @media(max-width:860px){.herobox{flex-direction:column;align-items:stretch;justify-content:flex-end}.ring3d{--z:180px;position:relative;right:auto;top:auto;margin:2.8rem auto 0;width:130px;height:170px}}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}}
 .herotx{z-index:2}
-.herotx>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.herotx>:nth-child(2){animation-delay:.12s}.herotx>:nth-child(3){animation-delay:.24s}.herotx>:nth-child(4){animation-delay:.36s}
+.herotx>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.herotx>:nth-child(2){animation-delay:.12s}.herotx>:nth-child(3){animation-delay:.24s}.herotx>:nth-child(4){animation-delay:.36s}.herotx>:nth-child(5){animation-delay:.5s}
 @keyframes rise{from{opacity:0;transform:perspective(800px) rotateX(40deg) translateY(40px)}}
 .grid{perspective:1400px}.item{transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .4s,border-color .4s}
 .grid:not(.shown) .item{opacity:0}
 .grid.anim .item{animation:flip .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*80ms)}
 @keyframes flip{from{opacity:0;transform:rotateX(35deg) translateY(70px) scale(.92)}}
 @media(prefers-reduced-motion:reduce){.herotx>*,.grid.anim .item{animation:none}.grid:not(.shown) .item{opacity:1}}
-.logo{display:flex;align-items:center;gap:.55rem}.lg{width:clamp(34px,9vw,46px);height:auto;flex:none}</style></head><body>
-<header><div class="logo"><img class="lg" src="/logo.svg" alt="">Rotisería <span>Solymar</span></div><div style="display:flex;gap:.5rem"><button class="cartbtn" id="ib" hidden>Instalar app</button><button class="cartbtn" id="sb">Panel del local</button><button class="cartbtn" id="cb">Carrito · 0</button></div></header>
+.logo{display:flex;align-items:center;gap:.55rem}.lg{width:clamp(34px,9vw,46px);height:auto;flex:none}.stars{display:flex;gap:.8rem;margin-top:1.5rem;perspective:600px;flex-wrap:wrap}.star{display:flex;align-items:center;gap:.5rem;padding:.5rem 1.1rem .5rem .7rem;border-radius:999px;background:rgba(233,180,76,.14);border:1px solid rgba(233,180,76,.55);backdrop-filter:blur(8px);font-weight:800;animation:fl 4s ease-in-out infinite}.star b{color:var(--mus);font-size:1.4rem;line-height:1;text-shadow:0 0 14px rgba(233,180,76,.7)}.star:nth-child(2){animation-delay:-2s}@keyframes fl{50%{transform:translateY(-5px) rotateX(12deg)}}
+.ft{text-align:center;color:var(--mu);padding:3rem 0 1.5rem}.ft b{color:var(--mus)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}.phead h1{font:800 clamp(1.6rem,4vw,2.3rem) Fraunces,serif;margin:0;letter-spacing:-.02em}.crew{color:var(--mus);font-weight:800;letter-spacing:.04em}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.3rem;background:var(--sf);border:1px solid var(--bd);border-radius:999px;margin-bottom:1.2rem}.tabs button{flex:1;white-space:nowrap;background:transparent;color:var(--mu);padding:.65rem 1rem;border-radius:999px;font-weight:800}.tabs button.on{background:var(--mus);color:#14110d}
+.tabs i{font-style:normal;background:var(--red);color:#fff;border-radius:999px;padding:0 .5rem;margin-left:.4rem;font-size:.8rem}.tabs i:empty{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1rem}.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:1rem}.kpi small{color:var(--mu);display:block}.kpi b{font:800 1.6rem Fraunces,serif;color:var(--mus)}
+.seg{display:inline-flex;gap:.3rem;margin-bottom:.6rem}.seg button{padding:.45rem 1rem;border-radius:999px;background:var(--bd);color:var(--tx);font-weight:800}.seg button.on{background:var(--mus);color:#14110d}
+.bd{position:absolute;top:12px;left:12px;z-index:2;padding:.28rem .7rem;border-radius:999px;font-size:.78rem;font-weight:800}.bd.low{background:#ffb703;color:#14110d}.bd.out{background:#d62828;color:#fff}.add:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.pr{display:flex;gap:.8rem;align-items:center;padding:.7rem;border:1px solid var(--bd);border-radius:16px;margin-bottom:.6rem;flex-wrap:wrap;background:var(--sf)}.pr img,.pr .nopic{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--bd);flex:none}.pr .in{flex:1 1 180px}.pr .ac{display:flex;gap:.3rem;flex-wrap:wrap}.pr .ac button{padding:.4rem .75rem;border-radius:10px;background:var(--bd);color:var(--tx);font-weight:800}
+.chip{display:inline-block;padding:.1rem .65rem;border-radius:999px;font-size:.8rem;font-weight:800;text-decoration:none}.chip.ok{background:rgba(47,158,91,.2);color:#6fd69b}.chip.low{background:rgba(255,183,3,.2);color:#ffb703}.chip.out{background:rgba(214,40,40,.25);color:#ff7b7b}
+.alert{background:rgba(255,183,3,.12);border:1px solid rgba(255,183,3,.5);border-radius:14px;padding:.7rem 1rem;margin-bottom:1rem}
+.pfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;margin:1rem 0}.pfg label{display:flex;flex-direction:column;gap:.25rem;color:var(--mu);font-size:.9rem}
+.oc{background:var(--bg)}.oc b{font-size:1.05rem}
+.crew3d{display:inline-flex;gap:.55rem;margin-left:.8rem;align-items:flex-start}.crew3d.big{gap:1.3rem;margin-left:1rem}
+.st{display:flex;flex-direction:column;align-items:center;gap:.2rem;perspective:520px;animation:bob 3.6s ease-in-out infinite}.st:nth-child(2){animation-delay:-1.8s}@keyframes bob{50%{transform:translateY(-5px)}}
+.star3d{display:block;position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin3d 7s linear infinite}.st:nth-child(2) .star3d{animation-delay:-3.5s}@keyframes spin3d{to{transform:rotateY(360deg)}}
+.star3d i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:normal var(--s)/1 system-ui,"Segoe UI Symbol",sans-serif;color:#b9852a}
+.star3d i:nth-child(1){transform:translateZ(calc(var(--s)*-.14));color:#ffd166}.star3d i:nth-child(2){transform:translateZ(calc(var(--s)*-.09))}.star3d i:nth-child(3){transform:translateZ(calc(var(--s)*-.045))}.star3d i:nth-child(5){transform:translateZ(calc(var(--s)*.045))}.star3d i:nth-child(6){transform:translateZ(calc(var(--s)*.09))}
+.star3d i:nth-child(7){transform:translateZ(calc(var(--s)*.14));color:#ffd166;text-shadow:0 0 14px rgba(255,209,102,.85)}.star3d i:nth-child(4){color:#d9a13a}
+.st em{font-style:normal;font-weight:800;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mus)}.big .st em{font-size:.9rem}
+.lockup{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:.9rem}.lk{font:800 clamp(2.4rem,7vw,3.8rem)/1 Fraunces,serif;letter-spacing:-.02em;color:#fff}.lk em{color:var(--mus);font-style:italic}
+@media(max-width:560px){#ib{display:none}.crew3d{margin-left:.5rem;gap:.4rem}}
+@media(prefers-reduced-motion:reduce){.st,.star3d{animation:none}}
+</style></head><body>
+<header><div class="logo"><img class="lg" src="/logo.svg" alt="">La <span>Pauli</span><span class="crew3d"><span class="st"><span class="star3d" style="--s:22px"></span><em>Alicia</em></span><span class="st"><span class="star3d" style="--s:22px"></span><em>Pabla</em></span></span></div><div style="display:flex;gap:.5rem"><button class="cartbtn" id="ib" hidden>Instalar app</button><button class="cartbtn" id="sb">Panel del local</button><button class="cartbtn" id="cb">Carrito · 0</button></div></header>
 <main>
 <section id="menu">
-<div class="herobox"><img class="bg on" src="img/pizza.jpg" alt="" fetchpriority="high"><div class="ring3d" aria-hidden="true"><div class="ring" id="rg"></div></div><div class="herotx"><div class="eyebrow">Pinamar · Delivery premium</div><h1 class="hero">Recién salido del horno, <em>directo a tu puerta</em></h1><p class="sub">Pizzas, chivitos, hamburguesas y más. Pedí en segundos y seguí tu comida en vivo, desde la cocina hasta tu casa.</p><button class="cta" id="vm">Ver el menú</button></div></div>
+<div class="herobox"><img class="bg on" src="img/pizza.jpg" alt="" fetchpriority="high"><div class="ring3d" aria-hidden="true"><div class="ring" id="rg"></div></div><div class="herotx"><div class="lockup"><span class="lk">La <em>Pauli</em></span><span class="crew3d big"><span class="st"><span class="star3d" style="--s:58px"></span><em>Alicia</em></span><span class="st"><span class="star3d" style="--s:58px"></span><em>Pabla</em></span></span></div><div class="eyebrow">Pinamar · Delivery premium</div><h1 class="hero">Recién salido del horno, <em>directo a tu puerta</em></h1><p class="sub">Pizzas, chivitos, hamburguesas y más. Pedí en segundos y seguí tu comida en vivo, desde la cocina hasta tu casa.</p><button class="cta" id="vm">Ver el menú</button></div></div>
 <div class="card" style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem"><b style="flex:1 1 100%;font:700 1.2rem Fraunces,sans-serif">¿Ya pediste? Seguí tu pedido</b><input id="fc" placeholder="Código del pedido, ej. LP-12345" style="flex:1 1 200px"><button class="add" id="fb">Seguir pedido</button><p class="err" id="fe" style="flex:1 1 100%"></p></div>
 <h2 class="sec">Nuestro menú</h2><div class="grid" id="g"></div>
 </section>
@@ -122,10 +145,24 @@ header{background:rgba(13,12,11,.72);backdrop-filter:blur(14px) saturate(160%);-
 <button class="ghost" id="nw">Hacer otro pedido</button></div>
 <div id="map"></div>
 </div></section>
-<section id="staff" style="display:none"><h1 class="hero" style="font-size:2rem">Panel del local</h1>
-<div id="login" class="card" style="max-width:380px;display:flex;flex-direction:column;gap:.6rem"><b>Ingresá con tu usuario del local</b><input id="le" type="email" placeholder="Email" autocomplete="username"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><p class="err" id="lr"></p><button class="go" id="lb">Ingresar</button></div>
-<div id="panels" hidden><p class="sub" id="sm">Cargando pedidos…</p><p class="gps" id="gs"></p><div class="two"><div class="card"><h2 class="sh">🔥 Cocina</h2><div id="kq"></div></div><div class="card"><h2 class="sh">🛵 Delivery</h2><div id="dq"></div></div></div><button class="ghost" id="lo">Cerrar sesión</button></div>
+<section id="staff" style="display:none">
+<div id="login" class="card" style="max-width:380px;display:flex;flex-direction:column;gap:.6rem"><b>Ingresá con tu usuario de La Pauli</b><input id="le" type="email" placeholder="Email" autocomplete="username"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><p class="err" id="lr"></p><button class="go" id="lb">Ingresar</button></div>
+<div id="panels" hidden>
+<div class="phead"><div><h1>Panel de La Pauli</h1><div class="crew">★ Alicia · ★ Pabla</div></div><button class="ghost" id="lo">Cerrar sesión</button></div>
+<nav class="tabs"><button data-tab="ped" class="on">Pedidos<i id="bp"></i></button><button data-tab="est">Estadísticas</button><button data-tab="pro">Productos<i id="bl"></i></button><button data-tab="cli">Clientes</button></nav>
+<p class="gps" id="gs"></p>
+<div id="t-ped" class="tab"><div id="lsb"></div><p class="sub" id="sm">Cargando pedidos…</p><div class="two"><div class="card"><h2 class="sh">🔥 Cocina</h2><div id="kq"></div></div><div class="card"><h2 class="sh">🛵 Delivery</h2><div id="dq"></div></div></div></div>
+<div id="t-est" class="tab" hidden><div class="kpis" id="kp"></div><div class="card"><div class="seg" id="sg"><button data-m="d" class="on">Por día</button><button data-m="m">Por mes</button></div><div id="ch"></div></div><div class="card" style="margin-top:1rem"><h2 class="sh">Lo más vendido del mes</h2><div id="tp"></div></div></div>
+<div id="t-pro" class="tab" hidden><div id="ls"></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem"><button class="go" id="pnew" style="padding:.7rem 1.2rem">+ Agregar producto</button><button class="add" id="sd" hidden>Cargar menú inicial</button></div>
+<div class="card" id="pfm" hidden><h2 class="sh">Producto</h2><input type="hidden" id="pid"><div class="pfg"><label>Nombre<input id="pn"></label><label>Precio ($)<input id="pp" type="number" min="0"></label><label>Stock (vacío = sin control)<input id="ps" type="number" min="0"></label><label>Avisar con stock bajo en<input id="pm" type="number" min="0" value="5"></label></div>
+<label style="display:flex;flex-direction:column;gap:.25rem;color:var(--mu);font-size:.9rem">Descripción<input id="pdsc"></label>
+<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1rem 0"><img id="pv" alt="" hidden style="width:90px;height:90px;object-fit:cover;border-radius:14px"><label class="add" style="cursor:pointer">Elegir foto<input id="pfile" type="file" accept="image/*" hidden></label><label style="display:flex;gap:.4rem;align-items:center"><input id="pa" type="checkbox" checked style="width:auto"> Visible en el menú</label></div>
+<p class="err" id="pe"></p><div style="display:flex;gap:.5rem"><button class="go" id="psv" style="padding:.7rem 1.4rem">Guardar</button><button class="ghost" id="pcx">Cancelar</button></div></div>
+<div id="pl"></div></div>
+<div id="t-cli" class="tab" hidden><div style="display:flex;gap:.6rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap"><input id="cs" placeholder="Buscar por nombre, teléfono o dirección" style="flex:1 1 260px"><b id="cn" style="color:var(--mu)"></b></div><div id="cl"></div></div>
+</div>
 <button class="ghost" id="bk">Volver al menú</button></section>
+<footer class="ft">Hecho con <b>★</b> por Alicia y Pabla · La Pauli, Pinamar</footer>
 </main>
 <div id="drawer"><div class="panel">
 <h2>Tu pedido</h2><div id="lines"></div><div class="line"><b>Total</b><b id="tot"></b></div>
@@ -141,31 +178,34 @@ header{background:rgba(13,12,11,.72);backdrop-filter:blur(14px) saturate(160%);-
 const firebaseConfig={apiKey:"AIzaSyAFIw6XF11PZKdRe_9NvOVfA2bi6spkA9M",authDomain:"la-paulita.firebaseapp.com",projectId:"la-paulita",storageBucket:"la-paulita.firebasestorage.app",messagingSenderId:"959707570346",appId:"1:959707570346:web:4187a6025aa82ffc9170d3"};
 // 2) UBICACIÓN DEL LOCAL (latitud, longitud). Cambiala por la real.
 const LOCAL=[-37.1099,-56.8566];
-let db,auth,OR,FB_OK=false;try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();OR=db.collection("orders");FB_OK=true}catch(e){console.error("Firebase:",e)}
-const M=[["Pizza muzza y pepperoni","Muzza fundida, pepperoni y orégano","🍕",26000,"#e85d3a","pizza"],["Hamburguesa doble","Doble carne, doble cheddar y pan brioche","🍔",22000,"#f4a261","burger"],["Chivito al plato","Dos lomos, jamón, huevo frito, morrón, papas y ensalada rusa","🥩",32000,"#bc4749","chivplato"],["Chivito en pan","Lomo, jamón, muzza, huevo, lechuga, tomate y aceitunas","🥩",24000,"#bc4749","chivpan"],["Sándwich de lomito","Lomito en baguette, rúcula, tomate y salsa de queso","🥪",20000,"#90be6d","lomito"],["Sándwiches de miga x6","Jamón, queso, huevo y morrón","🥪",14000,"#e9c46a","miga"],["Empanadas x6 (media docena)","Carne cortada a cuchillo","🥟",18000,"#d4a373","empa"],["Papas fritas","Porción grande, crocantes","🍟",8000,"#ffb703","papas"],["Combo para eventos (desde)","Empanadas, hamburguesas, pizzas y papas, listos para servir","🎉",99000,"#c1121f","combo"]];
+let db,auth,OR,PRC,CC,FB_OK=false;try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();OR=db.collection("orders");PRC=db.collection("products");CC=db.collection("customers");FB_OK=true}catch(e){console.error("Firebase:",e)}
+let M=[["Pizza muzza y pepperoni","Muzza fundida, pepperoni y orégano","🍕",26000,"#e85d3a","pizza"],["Hamburguesa doble","Doble carne, doble cheddar y pan brioche","🍔",22000,"#f4a261","burger"],["Chivito al plato","Dos lomos, jamón, huevo frito, morrón, papas y ensalada rusa","🥩",32000,"#bc4749","chivplato"],["Chivito en pan","Lomo, jamón, muzza, huevo, lechuga, tomate y aceitunas","🥩",24000,"#bc4749","chivpan"],["Sándwich de lomito","Lomito en baguette, rúcula, tomate y salsa de queso","🥪",20000,"#90be6d","lomito"],["Sándwiches de miga x6","Jamón, queso, huevo y morrón","🥪",14000,"#e9c46a","miga"],["Empanadas x6 (media docena)","Carne cortada a cuchillo","🥟",18000,"#d4a373","empa"],["Papas fritas","Porción grande, crocantes","🍟",8000,"#ffb703","papas"],["Combo para eventos (desde)","Empanadas, hamburguesas, pizzas y papas, listos para servir","🎉",99000,"#c1121f","combo"]];
+M.forEach((m,i)=>{m[6]="d"+i;m[7]=null;m[8]=0});const DEF=M.map(m=>m.slice());
 const S=[["Pedido recibido","🧾"],["Preparando ingredientes","🔪"],["En el horno y la plancha","🔥"],["Empaquetando","📦"],["En camino","🛵"],["Entregado","🏠"]],LEFT=[35,30,20,10];
 const NX={0:["Empezar a preparar",1],1:["Pasar al horno",2],2:["Listo, a empaquetar",3],3:["Retirar y salir",4],4:["Marcar entregado",5]};
 const $=i=>document.getElementById(i),f=n=>"$"+n.toLocaleString("es-AR"),esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-let cart={},unsub=null,map,mk={},sq=null,watch=null,watchId=null;
-function render(){$("g").innerHTML=M.map((m,i)=>`<article class="item" style="--i:${i}"><div class="ph" style="background:${m[4]}">${m[5]?`<img src="img/${m[5]}.jpg" alt="${m[0]}" loading="lazy">`:m[2]}</div><div class="it"><h3>${m[0]}</h3><p>${m[1]}</p><div class="row"><span class="price">${f(m[3])}</span>${cart[i]?`<div class="qty"><button data-d="${i}" aria-label="Quitar">−</button><b>${cart[i]}</b><button data-a="${i}" aria-label="Agregar">+</button></div>`:`<button class="add" data-a="${i}">Agregar</button>`}</div></div></article>`).join("");
+let ALLP=[],ORD=[],SALES=[],CUS=[],cart={},unsub=null,map,mk={},sq=null,watch=null,watchId=null;
+const imgSrc=k=>/^(data:|https?:|\/)/.test(k)?k:"img/"+k+".jpg",byId=id=>M.find(m=>m[6]==id);
+const tags=m=>m[7]==null?"":m[7]<=0?'<span class="bd out">Agotado</span>':m[7]<=m[8]?'<span class="bd low">¡Últimas unidades!</span>':"";
+function render(){$("g").innerHTML=M.map((m,i)=>{const id=m[6],q=cart[id]||0,out=m[7]!=null&&m[7]<=0;return `<article class="item" style="--i:${i}"><div class="ph" style="background:${m[4]}">${m[5]?`<img src="${imgSrc(m[5])}" alt="${esc(m[0])}" loading="lazy">`:m[2]}${tags(m)}</div><div class="it"><h3>${esc(m[0])}</h3><p>${esc(m[1])}</p><div class="row"><span class="price">${f(m[3])}</span>${out?'<button class="add" disabled>Agotado</button>':q?`<div class="qty"><button data-d="${id}" aria-label="Quitar">−</button><b>${q}</b><button data-a="${id}" aria-label="Agregar">+</button></div>`:`<button class="add" data-a="${id}">Agregar</button>`}</div></div></article>`}).join("");
 const n=Object.values(cart).reduce((a,b)=>a+b,0);$("cb").textContent="Carrito · "+n;
-$("lines").innerHTML=n?Object.entries(cart).map(([i,q])=>`<div class="line"><span>${q}× ${M[i][0]}</span><span>${f(q*M[i][3])}</span></div>`).join(""):"<p style='color:var(--mu)'>Todavía no agregaste nada. Elegí algo del menú.</p>";
+$("lines").innerHTML=n?Object.entries(cart).map(([id,q])=>{const m=byId(id);return m?`<div class="line"><span>${q}× ${esc(m[0])}</span><span>${f(q*m[3])}</span></div>`:""}).join(""):"<p style='color:var(--mu)'>Todavía no agregaste nada. Elegí algo del menú.</p>";
 $("tot").textContent=f(total());$("pay").disabled=!n}
-const total=()=>Object.entries(cart).reduce((a,[i,q])=>a+q*M[i][3],0);
-$("g").onclick=e=>{const a=e.target.dataset.a,d=e.target.dataset.d;if(a!=null)cart[a]=(cart[a]||0)+1;if(d!=null&&!--cart[d])delete cart[d];render()};
+const total=()=>Object.entries(cart).reduce((a,[id,q])=>{const m=byId(id);return a+(m?q*m[3]:0)},0);
+$("g").onclick=e=>{const a=e.target.dataset.a,d=e.target.dataset.d;if(a!=null){const m=byId(a);if(m&&m[7]!=null&&(cart[a]||0)>=m[7])return;cart[a]=(cart[a]||0)+1}if(d!=null&&!--cart[d])delete cart[d];render()};
 $("cb").onclick=()=>$("drawer").classList.add("on");$("cl").onclick=()=>$("drawer").classList.remove("on");
 $("drawer").onclick=e=>{if(e.target.id=="drawer")$("drawer").classList.remove("on")};
 function show(id){["menu","track","staff"].forEach(s=>$(s).style.display=s==id?"block":"none");scrollTo(0,0)}
 async function geocode(ad){try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ar&q="+encodeURIComponent(ad+", Pinamar, Buenos Aires"));const j=await r.json();return j[0]?[+j[0].lat,+j[0].lon]:null}catch(e){return null}}
 $("pay").onclick=async()=>{if(!FB_OK){$("er").textContent="Los pedidos todavía no están activos. Falta configurar Firebase.";return}const nm=$("nm").value.trim(),ad=$("ad").value.trim(),tl=$("tl").value.trim();if(!nm||!ad||!tl){$("er").textContent="Completá nombre, dirección y teléfono.";return}
 $("pay").disabled=true;$("er").textContent="Enviando pedido…";const id="LP-"+Math.floor(10000+Math.random()*90000);
-const o={id,t:Date.now(),nm,ad,tl,items:Object.entries(cart).map(([i,q])=>q+"× "+M[i][0]),total:total(),st:0,dep:0,dest:await geocode(ad)};
+const LN=Object.entries(cart).map(([pid,q])=>{const m=byId(pid);return m?{id:pid,n:m[0],q,p:m[3]}:null}).filter(Boolean);const o={id,t:Date.now(),nm,ad,tl,items:LN.map(l=>l.q+"× "+l.n),lines:LN,total:total(),st:0,dep:0,dest:await geocode(ad)};
 try{await OR.doc(id).set(o)}catch(e){$("er").textContent="No se pudo enviar el pedido. Revisá tu conexión y probá de nuevo.";$("pay").disabled=false;return}
 $("er").textContent="";cart={};render();$("drawer").classList.remove("on");sv("lp-order",id);track(id)};
 function track(id){show("track");location.hash="pedido-"+id;$("oid").textContent=id;$("steps").innerHTML=S.map(s=>`<li><span class="ic">${s[1]}</span>${s[0]}</li>`).join("");
 if(!map){map=L.map("map").setView(LOCAL,15);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
-const ic=e=>L.divIcon({html:`<div class="mk">${e}</div>`,className:"",iconSize:[32,32],iconAnchor:[16,16]});mk.local=L.marker(LOCAL,{icon:ic("🍕")}).addTo(map).bindPopup("Rotisería Solymar");mk.home=L.marker(LOCAL,{icon:ic("🏠")});mk.moto=L.marker(LOCAL,{icon:ic("🛵")})}
+const ic=e=>L.divIcon({html:`<div class="mk">${e}</div>`,className:"",iconSize:[32,32],iconAnchor:[16,16]});mk.local=L.marker(LOCAL,{icon:ic("🍕")}).addTo(map).bindPopup("La Pauli");mk.home=L.marker(LOCAL,{icon:ic("🏠")});mk.moto=L.marker(LOCAL,{icon:ic("🛵")})}
 setTimeout(()=>map.invalidateSize(),100);if(unsub)unsub();unsub=OR.doc(id).onSnapshot(s=>{if(s.exists)paint(s.data())},()=>$("st").textContent="Sin conexión. Reintentando…")}
 const km=(a,b)=>{const r=Math.PI/180,d1=(b[0]-a[0])*r,d2=(b[1]-a[1])*r,x=Math.sin(d1/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 function paint(o){const i=Math.min(5,o.st||0),pos=o.lat?[o.lat,o.lng]:null;let eta;
@@ -186,21 +226,68 @@ $("lo").onclick=()=>{stopGPS();auth.signOut()};
 if(FB_OK)auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("panels").hidden=!u;if(u&&!sq)listen();if(!u&&sq){sq();sq=null}});
 const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 const tick=()=>document.querySelectorAll("[data-s]").forEach(e=>{const ms=Date.now()-+e.dataset.s;e.textContent=fmt(ms);if(e.dataset.w&&ms>e.dataset.w*6e4)e.classList.add("late")});setInterval(tick,1000);
-function listen(){sq=OR.where("st","<",5).onSnapshot(q=>{const os=q.docs.map(d=>d.data()).filter(o=>NX[o.st]).sort((a,b)=>a.t-b.t);
-$("sm").textContent=os.length?os.length+" pedidos activos":"No hay pedidos activos. Los nuevos aparecen acá al instante.";
-const card=o=>`<div class="oc"><b>${esc(o.id)} · ${esc(o.nm)}</b><small>${esc((o.items||[]).join(", "))} · ${f(o.total||0)}</small><small>📍 ${esc(o.ad)} · 📞 ${esc(o.tl)}</small><small>${esc(S[o.st][0])}</small><small class="tmr">⏱ Total <b data-s="${o.t}" data-w="30">--:--</b> · En esta etapa <b data-s="${o["t"+o.st]||o.t}">--:--</b></small>${o.t3?`<small class="tmr">🍳 Cocina tardó <b>${fmt(o.t3-(o.t1||o.t))}</b></small>`:""}${o.st==4?`<button class="add" data-gps="${esc(o.id)}">${watchId==o.id?"📡 Compartiendo ubicación":"Compartir mi ubicación"}</button>`:""}<button class="${o.st<3?"add":"go"}" data-id="${esc(o.id)}" data-n="${NX[o.st][1]}">${NX[o.st][0]}</button></div>`;
-$("kq").innerHTML=os.filter(o=>o.st<3).map(card).join("")||"<small>Sin pedidos en cocina</small>";$("dq").innerHTML=os.filter(o=>o.st>=3).map(card).join("")||"<small>Nada para repartir</small>"},()=>$("sm").textContent="No se pudieron cargar los pedidos.")}
 function startGPS(id){if(!navigator.geolocation){$("gs").textContent="Este celular no permite compartir la ubicación.";return}stopGPS();let last=0;watchId=id;
 watch=navigator.geolocation.watchPosition(p=>{if(Date.now()-last<4000)return;last=Date.now();OR.doc(id).update({lat:p.coords.latitude,lng:p.coords.longitude,ts:Date.now()}).catch(()=>{});$("gs").textContent="📡 Compartiendo tu ubicación para "+id+". Dejá esta pantalla abierta."},
 ()=>$("gs").textContent="Activá la ubicación del celular para compartir el recorrido.",{enableHighAccuracy:true,maximumAge:3000})}
 function stopGPS(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=watchId=null;$("gs").textContent=""}
+const inc=n=>firebase.firestore.FieldValue.increment(n),LOWN=p=>p.stock!=null&&p.stock<=(p.min==null?5:p.min);
+// ---- pestañas
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;const k=b.dataset.tab;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x==b));document.querySelectorAll(".tab").forEach(t=>t.hidden=t.id!=="t-"+k);if(k=="est")loadStats();if(k=="cli")loadClients()};
+// ---- pedidos
+function listen(){sq=OR.where("st","<",5).onSnapshot(q=>{const os=ORD=q.docs.map(d=>d.data()).filter(o=>NX[o.st]).sort((a,b)=>a.t-b.t);$("bp").textContent=os.length||"";
+$("sm").textContent=os.length?os.length+" pedidos activos":"No hay pedidos activos. Los nuevos aparecen acá al instante.";
+const card=o=>`<div class="oc"><b>${esc(o.id)} · ${esc(o.nm)}</b><small>${esc((o.items||[]).join(", "))} · ${f(o.total||0)}</small><small>📍 ${esc(o.ad)} · 📞 ${esc(o.tl)}</small><small>${esc(S[o.st][0])}</small><small class="tmr">⏱ Total <b data-s="${o.t}" data-w="30">--:--</b> · En esta etapa <b data-s="${o["t"+o.st]||o.t}">--:--</b></small>${o.t3?`<small class="tmr">🍳 Cocina tardó <b>${fmt(o.t3-(o.t1||o.t))}</b></small>`:""}${o.st==4?`<button class="add" data-gps="${esc(o.id)}">${watchId==o.id?"📡 Compartiendo ubicación":"Compartir mi ubicación"}</button>`:""}<button class="${o.st<3?"add":"go"}" data-id="${esc(o.id)}" data-n="${NX[o.st][1]}">${NX[o.st][0]}</button></div>`;
+$("kq").innerHTML=os.filter(o=>o.st<3).map(card).join("")||"<small>Sin pedidos en cocina</small>";$("dq").innerHTML=os.filter(o=>o.st>=3).map(card).join("")||"<small>Nada para repartir</small>";tick()},()=>$("sm").textContent="No se pudieron cargar los pedidos.")}
+async function advance(id,n){const o=ORD.find(x=>x.id==id),u={st:n,["t"+n]:Date.now()};if(n==4)u.dep=Date.now();const b=db.batch();b.update(OR.doc(id),u);
+if(n==1&&o&&o.lines)o.lines.forEach(l=>{const p=ALLP.find(x=>x.id==l.id);if(p&&p.stock!=null)b.update(PRC.doc(l.id),{stock:inc(-l.q)})});
+if(n==5&&o){const k=String(o.tl||"").replace(/\D/g,"");if(k)b.set(CC.doc(k),{nm:o.nm,ad:o.ad,tl:o.tl,orders:inc(1),spent:inc(o.total||0),last:Date.now()},{merge:true})}
+await b.commit()}
+// ---- estadísticas
+let SM="d";const short=v=>v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"k":v;
+function bars(data){const mx=Math.max(1,...data.map(d=>d.v)),w=700,h=230,bw=w/data.length;return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto" role="img" aria-label="Ventas">`+data.map((d,i)=>{const bh=Math.round((h-52)*d.v/mx);return `<rect x="${i*bw+4}" y="${h-28-bh}" width="${bw-8}" height="${Math.max(bh,2)}" rx="5" fill="${d.v?"#e9b44c":"#3a363e"}"/><text x="${i*bw+bw/2}" y="${h-10}" text-anchor="middle" font-size="12" fill="#a59a8c">${d.l}</text>${d.v?`<text x="${i*bw+bw/2}" y="${h-32-bh}" text-anchor="middle" font-size="11" fill="#f5efe6">${short(d.v)}</text>`:""}`}).join("")+"</svg>"}
+async function loadStats(){$("kp").innerHTML="<small>Calculando…</small>";try{const s=new Date();s.setMonth(s.getMonth()-11);s.setDate(1);s.setHours(0,0,0,0);const q=await OR.where("t",">=",s.getTime()).get();SALES=q.docs.map(d=>d.data()).filter(o=>o.st==5);paintStats()}catch(e){$("kp").innerHTML="<small>No se pudieron cargar las estadísticas.</small>"}}
+function paintStats(){const now=new Date(),sd=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),D=o=>new Date(o.t5||o.t),sum=a=>a.reduce((s,o)=>s+(o.total||0),0);
+const today=SALES.filter(o=>sd(D(o))==sd(now)),mon=SALES.filter(o=>D(o).getMonth()==now.getMonth()&&D(o).getFullYear()==now.getFullYear());
+const pt=mon.filter(o=>o.t3&&o.t1).map(o=>o.t3-o.t1),avg=pt.length?pt.reduce((a,b)=>a+b,0)/pt.length:0;
+$("kp").innerHTML=[["Ventas de hoy",f(sum(today))],["Pedidos hoy",today.length],["Ventas del mes",f(sum(mon))],["Pedidos del mes",mon.length],["Ticket promedio",f(mon.length?Math.round(sum(mon)/mon.length):0)],["Cocina tarda (prom.)",avg?fmt(avg):"--:--"]].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join("");
+const data=[];if(SM=="d"){for(let i=13;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);data.push({l:d.getDate()+"/"+(d.getMonth()+1),v:sum(SALES.filter(o=>sd(D(o))==d.getTime()))})}}
+else{const MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);data.push({l:MS[d.getMonth()],v:sum(SALES.filter(o=>D(o).getMonth()==d.getMonth()&&D(o).getFullYear()==d.getFullYear()))})}}
+$("ch").innerHTML=bars(data);const tp={};mon.forEach(o=>(o.lines||[]).forEach(l=>tp[l.n]=(tp[l.n]||0)+l.q));const tl=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=tl[0]?tl[0][1]:1;
+$("tp").innerHTML=tl.map(([n,q])=>`<div style="margin:.5rem 0"><div style="display:flex;justify-content:space-between"><span>${esc(n)}</span><b>${q}</b></div><div class="bar" style="margin-top:.2rem"><i style="width:${q/mx*100}%;background:var(--mus)"></i></div></div>`).join("")||"<small>Todavía no hay ventas este mes.</small>"}
+$("sg").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;SM=b.dataset.m;[...$("sg").children].forEach(x=>x.classList.toggle("on",x==b));paintStats()};
+// ---- productos y stock
+const stk=p=>p.stock==null?'<span class="chip ok">Sin control de stock</span>':p.stock<=0?'<span class="chip out">Agotado</span>':LOWN(p)?`<span class="chip low">Stock bajo: ${p.stock}</span>`:`<span class="chip ok">Stock: ${p.stock}</span>`;
+function paintProducts(){if(!$("pl"))return;const low=ALLP.filter(LOWN);$("bl").textContent=low.length||"";const al=low.length?`<div class="alert">⚠️ <b>Stock bajo:</b> ${low.map(p=>esc(p.name)+" ("+p.stock+")").join(", ")}</div>`:"";$("ls").innerHTML=al;$("lsb").innerHTML=al;$("sd").hidden=ALLP.length>0;
+$("pl").innerHTML=ALLP.map(p=>`<div class="pr">${p.img?`<img src="${imgSrc(p.img)}" alt="">`:'<div class="nopic"></div>'}<div class="in"><b>${esc(p.name)}</b>${p.active===false?" <small>(oculto)</small>":""}<br><small>${f(p.price||0)}</small> ${stk(p)}</div><div class="ac"><button data-sk="${p.id}|-1">−1</button><button data-sk="${p.id}|1">+1</button><button data-sk="${p.id}|10">+10</button><button data-pe="${p.id}">Editar</button><button data-pd="${p.id}">Borrar</button></div></div>`).join("")||"<small>Todavía no cargaste productos. Tocá «Cargar menú inicial» para empezar con el menú actual.</small>"}
+let PIMG=null;const shrink=(file,max=900)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)});
+function pform(p){$("pfm").hidden=false;$("pe").textContent="";$("pid").value=p?p.id:"";$("pn").value=p?p.name:"";$("pdsc").value=p?p.desc||"":"";$("pp").value=p?p.price:"";$("ps").value=p&&p.stock!=null?p.stock:"";$("pm").value=p&&p.min!=null?p.min:5;$("pa").checked=!p||p.active!==false;PIMG=p?p.img||null:null;$("pv").src=PIMG?imgSrc(PIMG):"";$("pv").hidden=!PIMG;$("pfile").value="";$("pfm").scrollIntoView({behavior:"smooth"})}
+$("pnew").onclick=()=>pform(null);$("pcx").onclick=()=>$("pfm").hidden=true;
+$("pfile").onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{PIMG=await shrink(fl);$("pv").src=PIMG;$("pv").hidden=false}catch(x){$("pe").textContent="No se pudo leer la foto."}};
+$("psv").onclick=async()=>{const name=$("pn").value.trim(),price=+$("pp").value;if(!name||!(price>0)){$("pe").textContent="Poné el nombre y un precio mayor a 0.";return}
+const d={name,desc:$("pdsc").value.trim(),price,stock:$("ps").value===""?null:Math.max(0,+$("ps").value),min:+$("pm").value||5,active:$("pa").checked,img:PIMG||""};$("psv").disabled=true;
+try{const id=$("pid").value;if(id)await PRC.doc(id).set(d,{merge:true});else{d.ord=Date.now();await PRC.add(d)}$("pfm").hidden=true}catch(e){$("pe").textContent="No se pudo guardar. Revisá la conexión y las reglas de Firebase."}$("psv").disabled=false};
+$("sd").onclick=async()=>{$("sd").disabled=true;try{const b=db.batch();DEF.forEach((m,i)=>b.set(PRC.doc(),{name:m[0],desc:m[1],price:m[3],stock:30,min:5,active:true,img:m[5],ord:i}));await b.commit()}catch(e){$("sm").textContent="No se pudo cargar el menú inicial."}$("sd").disabled=false};
+// ---- clientes
+const wa=t=>{const d=String(t||"").replace(/\D/g,"");return d.length==10?"549"+d:d};
+async function loadClients(){$("cl").innerHTML="<small>Cargando…</small>";try{const q=await CC.orderBy("last","desc").limit(300).get();CUS=q.docs.map(d=>d.data());paintClients()}catch(e){$("cl").innerHTML="<small>No se pudieron cargar los clientes.</small>"}}
+function paintClients(){const s=$("cs").value.toLowerCase().trim(),L=CUS.filter(c=>!s||((c.nm||"")+" "+(c.tl||"")+" "+(c.ad||"")).toLowerCase().includes(s));$("cn").textContent=L.length+" clientes";
+$("cl").innerHTML=L.map(c=>`<div class="pr"><div class="in"><b>${esc(c.nm)}</b><br><small>📞 ${esc(c.tl)} · 📍 ${esc(c.ad)}</small></div><div><b>${c.orders||0}</b> pedidos<br><small>${f(c.spent||0)} · última ${new Date(c.last).toLocaleDateString("es-AR")}</small></div><a class="chip ok" href="https://wa.me/${wa(c.tl)}" target="_blank" rel="noopener">WhatsApp</a></div>`).join("")||"<small>Todavía no hay clientes. Se guardan solos cuando entregás un pedido.</small>"}
+$("cs").oninput=paintClients;
+// ---- acciones del panel
 $("panels").onclick=async e=>{const g=e.target.closest("[data-gps]");if(g){startGPS(g.dataset.gps);return}
-const b=e.target.closest("button[data-id]");if(!b)return;b.disabled=true;const n=+b.dataset.n,id=b.dataset.id,u={st:n,["t"+n]:Date.now()};if(n==4)u.dep=Date.now();
-try{await OR.doc(id).update(u);if(n==4)startGPS(id);if(n==5&&watchId==id)stopGPS()}catch(er){b.disabled=false;$("sm").textContent="No se pudo actualizar el pedido. Probá de nuevo."}};
+const b=e.target.closest("button[data-id]");if(b){b.disabled=true;const n=+b.dataset.n,id=b.dataset.id;try{await advance(id,n);if(n==4)startGPS(id);if(n==5&&watchId==id)stopGPS()}catch(er){b.disabled=false;$("sm").textContent="No se pudo actualizar el pedido. Probá de nuevo."}return}
+const k=e.target.closest("[data-sk]");if(k){const[id,dl]=k.dataset.sk.split("|"),p=ALLP.find(x=>x.id==id);if(p)PRC.doc(id).update({stock:Math.max(0,(p.stock||0)+ +dl)}).catch(()=>{});return}
+const pe=e.target.closest("[data-pe]");if(pe){pform(ALLP.find(x=>x.id==pe.dataset.pe));return}
+const pd=e.target.closest("[data-pd]");if(pd&&confirm("¿Borrar este producto?"))PRC.doc(pd.dataset.pd).delete().catch(()=>{})};
+// ---- menú desde la base de datos
+if(FB_OK)PRC.onSnapshot(q=>{ALLP=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ord||0)-(b.ord||0));
+if(ALLP.length)M=ALLP.filter(p=>p.active!==false).map(p=>[p.name,p.desc||"","🍽️",+p.price||0,"#2a2622",p.img||"",p.id,p.stock==null?null:+p.stock,p.min==null?5:+p.min]);else M=DEF.map(m=>m.slice());
+render();paintProducts()},()=>{});
 render();if(!FB_OK)$("fe").textContent="⚠️ Falta configurar Firebase en index.html (ver LEEME.md). El menú se ve, pero todavía no se pueden hacer pedidos.";const h=location.hash,hm=h.match(/^#pedido-(LP-\d{4,6})$/);if(h=="#local")show("staff");else if(hm)findOrder(hm[1]);else if(ld("lp-order"))findOrder(ld("lp-order"));
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("ib").hidden=false});
 $("ib").onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$("ib").hidden=true};
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+document.querySelectorAll(".star3d").forEach(s=>s.innerHTML="<i>★</i>".repeat(7));
 $("vm").onclick=()=>$("g").scrollIntoView({behavior:"smooth"});
 const PH=M.filter(m=>m[5]&&m[5]!="combo");$("rg").innerHTML=PH.map((m,i)=>`<figure style="transform:rotateY(${i*360/PH.length}deg) translateZ(var(--z))"><img src="img/${m[5]}.jpg" alt=""></figure>`).join("");
 (()=>{const first=document.querySelector(".herobox>img.bg"),all=[first];["chivplato","chivpan","lomito"].forEach(n=>{const i=document.createElement("img");i.className="bg";i.alt="";i.src="img/"+n+".jpg";all[all.length-1].after(i);all.push(i)});
