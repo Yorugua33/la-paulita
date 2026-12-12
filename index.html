@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0c0b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="La Pauli"><meta name="description" content="La Pauli: pizzas, chivitos, hamburguesas y más en Pinamar. Pedí y seguí tu delivery en vivo.">
-<title>La Pauli · Pedidos y seguimiento</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#0d0c0b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rotisería Solymar"><meta name="description" content="Rotisería Solymar: pizzas, chivitos, hamburguesas y más en Pinamar. Pedí y seguí tu delivery en vivo.">
+<title>Rotisería Solymar · Pedidos y seguimiento</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -58,7 +58,7 @@ input{width:100%;padding:.7rem;border-radius:12px;border:1px solid var(--bd);bac
 .sh{font:700 1.3rem Fraunces,sans-serif;margin:0 0 .6rem}.oc{border:1px solid var(--bd);border-radius:14px;padding:.7rem;margin-bottom:.6rem}.oc small{color:var(--mu);display:block}.oc button{margin-top:.5rem;width:100%;padding:.6rem}
 [hidden]{display:none!important}
 
-.mk{font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.tmr b{font-variant-numeric:tabular-nums;color:var(--mus)}.tmr b.late{color:#ff6b6b}.mk{font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 #map{background:#ddd}
 .gps{color:var(--bas);font-weight:700;font-size:.9rem}
 
@@ -66,7 +66,7 @@ input{width:100%;padding:.7rem;border-radius:12px;border:1px solid var(--bd);bac
 body{background:radial-gradient(1200px 600px at 85% -10%,rgba(233,180,76,.13),transparent 60%),var(--bg);-webkit-font-smoothing:antialiased}
 body::before{background:rgba(13,12,11,.9)}
 header{background:rgba(13,12,11,.72);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--bd);padding:.8rem clamp(1rem,4vw,2.5rem)}
-.logo{font-weight:800;font-size:1.9rem;letter-spacing:-.01em}.logo span{color:var(--mus);font-style:italic}
+.logo{white-space:nowrap;font-weight:800;font-size:clamp(1.1rem,4.6vw,1.9rem);letter-spacing:-.01em}.logo span{color:var(--mus);font-style:italic}
 .cartbtn{background:var(--mus);color:#14110d;box-shadow:0 6px 20px rgba(233,180,76,.25)}
 #sb,#ib{background:transparent;color:var(--tx);border:1px solid #3a342e;box-shadow:none}
 @media(max-width:560px){#sb{display:none}}
@@ -107,8 +107,8 @@ header{background:rgba(13,12,11,.72);backdrop-filter:blur(14px) saturate(160%);-
 .grid.anim .item{animation:flip .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*80ms)}
 @keyframes flip{from{opacity:0;transform:rotateX(35deg) translateY(70px) scale(.92)}}
 @media(prefers-reduced-motion:reduce){.herotx>*,.grid.anim .item{animation:none}.grid:not(.shown) .item{opacity:1}}
-</style></head><body>
-<header><div class="logo">La <span>Pauli</span></div><div style="display:flex;gap:.5rem"><button class="cartbtn" id="ib" hidden>Instalar app</button><button class="cartbtn" id="sb">Panel del local</button><button class="cartbtn" id="cb">Carrito · 0</button></div></header>
+.logo{display:flex;align-items:center;gap:.55rem}.lg{width:clamp(34px,9vw,46px);height:auto;flex:none}</style></head><body>
+<header><div class="logo"><img class="lg" src="/logo.svg" alt="">Rotisería <span>Solymar</span></div><div style="display:flex;gap:.5rem"><button class="cartbtn" id="ib" hidden>Instalar app</button><button class="cartbtn" id="sb">Panel del local</button><button class="cartbtn" id="cb">Carrito · 0</button></div></header>
 <main>
 <section id="menu">
 <div class="herobox"><img class="bg on" src="img/pizza.jpg" alt="" fetchpriority="high"><div class="ring3d" aria-hidden="true"><div class="ring" id="rg"></div></div><div class="herotx"><div class="eyebrow">Pinamar · Delivery premium</div><h1 class="hero">Recién salido del horno, <em>directo a tu puerta</em></h1><p class="sub">Pizzas, chivitos, hamburguesas y más. Pedí en segundos y seguí tu comida en vivo, desde la cocina hasta tu casa.</p><button class="cta" id="vm">Ver el menú</button></div></div>
@@ -142,7 +142,7 @@ const firebaseConfig={apiKey:"AIzaSyAFIw6XF11PZKdRe_9NvOVfA2bi6spkA9M",authDomai
 // 2) UBICACIÓN DEL LOCAL (latitud, longitud). Cambiala por la real.
 const LOCAL=[-37.1099,-56.8566];
 let db,auth,OR,FB_OK=false;try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();OR=db.collection("orders");FB_OK=true}catch(e){console.error("Firebase:",e)}
-const M=[["Pizza muzza y pepperoni","Muzza fundida, pepperoni y orégano","🍕",10500,"#e85d3a","pizza"],["Hamburguesa doble","Doble carne, doble cheddar y pan brioche","🍔",11200,"#f4a261","burger"],["Chivito al plato","Dos lomos, jamón, huevo frito, morrón, papas y ensalada rusa","🥩",14800,"#bc4749","chivplato"],["Chivito en pan","Lomo, jamón, muzza, huevo, lechuga, tomate y aceitunas","🥩",12900,"#bc4749","chivpan"],["Sándwich de lomito","Lomito en baguette, rúcula, tomate y salsa de queso","🥪",9800,"#90be6d","lomito"],["Sándwiches de miga x6","Jamón, queso, huevo y morrón","🥪",7200,"#e9c46a","miga"],["Empanadas x6","Carne cortada a cuchillo","🥟",7800,"#d4a373","empa"],["Papas fritas","Porción grande, crocantes","🍟",4500,"#ffb703","papas"],["Combo para eventos","Empanadas, hamburguesas, pizzas y papas, listos para servir","🎉",45000,"#c1121f","combo"]];
+const M=[["Pizza muzza y pepperoni","Muzza fundida, pepperoni y orégano","🍕",26000,"#e85d3a","pizza"],["Hamburguesa doble","Doble carne, doble cheddar y pan brioche","🍔",22000,"#f4a261","burger"],["Chivito al plato","Dos lomos, jamón, huevo frito, morrón, papas y ensalada rusa","🥩",32000,"#bc4749","chivplato"],["Chivito en pan","Lomo, jamón, muzza, huevo, lechuga, tomate y aceitunas","🥩",24000,"#bc4749","chivpan"],["Sándwich de lomito","Lomito en baguette, rúcula, tomate y salsa de queso","🥪",20000,"#90be6d","lomito"],["Sándwiches de miga x6","Jamón, queso, huevo y morrón","🥪",14000,"#e9c46a","miga"],["Empanadas x6 (media docena)","Carne cortada a cuchillo","🥟",18000,"#d4a373","empa"],["Papas fritas","Porción grande, crocantes","🍟",8000,"#ffb703","papas"],["Combo para eventos (desde)","Empanadas, hamburguesas, pizzas y papas, listos para servir","🎉",99000,"#c1121f","combo"]];
 const S=[["Pedido recibido","🧾"],["Preparando ingredientes","🔪"],["En el horno y la plancha","🔥"],["Empaquetando","📦"],["En camino","🛵"],["Entregado","🏠"]],LEFT=[35,30,20,10];
 const NX={0:["Empezar a preparar",1],1:["Pasar al horno",2],2:["Listo, a empaquetar",3],3:["Retirar y salir",4],4:["Marcar entregado",5]};
 const $=i=>document.getElementById(i),f=n=>"$"+n.toLocaleString("es-AR"),esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -165,7 +165,7 @@ try{await OR.doc(id).set(o)}catch(e){$("er").textContent="No se pudo enviar el p
 $("er").textContent="";cart={};render();$("drawer").classList.remove("on");sv("lp-order",id);track(id)};
 function track(id){show("track");location.hash="pedido-"+id;$("oid").textContent=id;$("steps").innerHTML=S.map(s=>`<li><span class="ic">${s[1]}</span>${s[0]}</li>`).join("");
 if(!map){map=L.map("map").setView(LOCAL,15);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
-const ic=e=>L.divIcon({html:`<div class="mk">${e}</div>`,className:"",iconSize:[32,32],iconAnchor:[16,16]});mk.local=L.marker(LOCAL,{icon:ic("🍕")}).addTo(map).bindPopup("La Pauli");mk.home=L.marker(LOCAL,{icon:ic("🏠")});mk.moto=L.marker(LOCAL,{icon:ic("🛵")})}
+const ic=e=>L.divIcon({html:`<div class="mk">${e}</div>`,className:"",iconSize:[32,32],iconAnchor:[16,16]});mk.local=L.marker(LOCAL,{icon:ic("🍕")}).addTo(map).bindPopup("Rotisería Solymar");mk.home=L.marker(LOCAL,{icon:ic("🏠")});mk.moto=L.marker(LOCAL,{icon:ic("🛵")})}
 setTimeout(()=>map.invalidateSize(),100);if(unsub)unsub();unsub=OR.doc(id).onSnapshot(s=>{if(s.exists)paint(s.data())},()=>$("st").textContent="Sin conexión. Reintentando…")}
 const km=(a,b)=>{const r=Math.PI/180,d1=(b[0]-a[0])*r,d2=(b[1]-a[1])*r,x=Math.sin(d1/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 function paint(o){const i=Math.min(5,o.st||0),pos=o.lat?[o.lat,o.lng]:null;let eta;
@@ -184,16 +184,18 @@ $("sb").onclick=()=>{location.hash="local";show("staff")};$("bk").onclick=()=>{l
 $("lb").onclick=()=>!FB_OK?$("lr").textContent="Falta configurar Firebase en index.html.":auth.signInWithEmailAndPassword($("le").value.trim(),$("lp").value).catch(()=>$("lr").textContent="Email o contraseña incorrectos.");
 $("lo").onclick=()=>{stopGPS();auth.signOut()};
 if(FB_OK)auth.onAuthStateChanged(u=>{$("login").hidden=!!u;$("panels").hidden=!u;if(u&&!sq)listen();if(!u&&sq){sq();sq=null}});
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const tick=()=>document.querySelectorAll("[data-s]").forEach(e=>{const ms=Date.now()-+e.dataset.s;e.textContent=fmt(ms);if(e.dataset.w&&ms>e.dataset.w*6e4)e.classList.add("late")});setInterval(tick,1000);
 function listen(){sq=OR.where("st","<",5).onSnapshot(q=>{const os=q.docs.map(d=>d.data()).filter(o=>NX[o.st]).sort((a,b)=>a.t-b.t);
 $("sm").textContent=os.length?os.length+" pedidos activos":"No hay pedidos activos. Los nuevos aparecen acá al instante.";
-const card=o=>`<div class="oc"><b>${esc(o.id)} · ${esc(o.nm)}</b><small>${esc((o.items||[]).join(", "))} · ${f(o.total||0)}</small><small>📍 ${esc(o.ad)} · 📞 ${esc(o.tl)}</small><small>${esc(S[o.st][0])}</small>${o.st==4?`<button class="add" data-gps="${esc(o.id)}">${watchId==o.id?"📡 Compartiendo ubicación":"Compartir mi ubicación"}</button>`:""}<button class="${o.st<3?"add":"go"}" data-id="${esc(o.id)}" data-n="${NX[o.st][1]}">${NX[o.st][0]}</button></div>`;
+const card=o=>`<div class="oc"><b>${esc(o.id)} · ${esc(o.nm)}</b><small>${esc((o.items||[]).join(", "))} · ${f(o.total||0)}</small><small>📍 ${esc(o.ad)} · 📞 ${esc(o.tl)}</small><small>${esc(S[o.st][0])}</small><small class="tmr">⏱ Total <b data-s="${o.t}" data-w="30">--:--</b> · En esta etapa <b data-s="${o["t"+o.st]||o.t}">--:--</b></small>${o.t3?`<small class="tmr">🍳 Cocina tardó <b>${fmt(o.t3-(o.t1||o.t))}</b></small>`:""}${o.st==4?`<button class="add" data-gps="${esc(o.id)}">${watchId==o.id?"📡 Compartiendo ubicación":"Compartir mi ubicación"}</button>`:""}<button class="${o.st<3?"add":"go"}" data-id="${esc(o.id)}" data-n="${NX[o.st][1]}">${NX[o.st][0]}</button></div>`;
 $("kq").innerHTML=os.filter(o=>o.st<3).map(card).join("")||"<small>Sin pedidos en cocina</small>";$("dq").innerHTML=os.filter(o=>o.st>=3).map(card).join("")||"<small>Nada para repartir</small>"},()=>$("sm").textContent="No se pudieron cargar los pedidos.")}
 function startGPS(id){if(!navigator.geolocation){$("gs").textContent="Este celular no permite compartir la ubicación.";return}stopGPS();let last=0;watchId=id;
 watch=navigator.geolocation.watchPosition(p=>{if(Date.now()-last<4000)return;last=Date.now();OR.doc(id).update({lat:p.coords.latitude,lng:p.coords.longitude,ts:Date.now()}).catch(()=>{});$("gs").textContent="📡 Compartiendo tu ubicación para "+id+". Dejá esta pantalla abierta."},
 ()=>$("gs").textContent="Activá la ubicación del celular para compartir el recorrido.",{enableHighAccuracy:true,maximumAge:3000})}
 function stopGPS(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=watchId=null;$("gs").textContent=""}
 $("panels").onclick=async e=>{const g=e.target.closest("[data-gps]");if(g){startGPS(g.dataset.gps);return}
-const b=e.target.closest("button[data-id]");if(!b)return;b.disabled=true;const n=+b.dataset.n,id=b.dataset.id,u={st:n};if(n==4)u.dep=Date.now();
+const b=e.target.closest("button[data-id]");if(!b)return;b.disabled=true;const n=+b.dataset.n,id=b.dataset.id,u={st:n,["t"+n]:Date.now()};if(n==4)u.dep=Date.now();
 try{await OR.doc(id).update(u);if(n==4)startGPS(id);if(n==5&&watchId==id)stopGPS()}catch(er){b.disabled=false;$("sm").textContent="No se pudo actualizar el pedido. Probá de nuevo."}};
 render();if(!FB_OK)$("fe").textContent="⚠️ Falta configurar Firebase en index.html (ver LEEME.md). El menú se ve, pero todavía no se pueden hacer pedidos.";const h=location.hash,hm=h.match(/^#pedido-(LP-\d{4,6})$/);if(h=="#local")show("staff");else if(hm)findOrder(hm[1]);else if(ld("lp-order"))findOrder(ld("lp-order"));
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("ib").hidden=false});
