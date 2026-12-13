@@ -1,10 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Pedidos: el cliente crea y sigue el suyo; solo el personal lista y modifica
     match /orders/{id} {
-      allow get: if true;                                   // el cliente sigue su pedido con el código
-      allow create: if request.resource.data.st == 0;       // cualquiera puede hacer un pedido nuevo
-      allow list, update, delete: if request.auth != null;  // solo el personal del local
+      allow get: if true;
+      allow create: if request.resource.data.st == 0;
+      allow list, update, delete: if request.auth != null;
     }
+    // Menú y datos del negocio: todos leen, solo el personal edita
+    match /products/{id} { allow read: if true; allow write: if request.auth != null; }
+    match /settings/{id} { allow read: if true; allow write: if request.auth != null; }
+    // Clientes: solo el personal
+    match /customers/{id} { allow read, write: if request.auth != null; }
   }
 }
