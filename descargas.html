@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Centro de Descargas · La Pauli</title>
+  <meta name="theme-color" content="#a30f25" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="apple-touch-icon" href="/lapauli-192.png" />
+  <style>
+    :root {
+      --bg-dark: #150709;
+      --crimson: #a30f25;
+      --crimson-bright: #d91b36;
+      --gold: #f5c542;
+      --gold-light: #ffe082;
+      --gold-dark: #b8860b;
+      --card-bg: rgba(34, 12, 16, 0.88);
+      --text-main: #fff8f0;
+      --text-muted: #d6b8bc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #3b0811 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      z-index: 2;
+    }
+
+    .top-nav {
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-link {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: rgba(245, 197, 66, 0.1);
+      border: 1px solid rgba(245, 197, 66, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(245, 197, 66, 0.2);
+      transform: translateX(-2px);
+    }
+
+    .brand-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-icon-wrap {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      box-shadow: 0 12px 30px rgba(163, 15, 37, 0.55), 0 0 25px rgba(245, 197, 66, 0.25);
+    }
+
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #150709;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(180deg, #ffffff 20%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      max-width: 380px;
+    }
+
+    /* Escena 3D Moto */
+    .moto-stage {
+      width: 100%;
+      height: 135px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(163, 15, 37, 0.16) 0%, rgba(21, 7, 9, 0.7) 100%);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .road {
+      position: absolute;
+      bottom: 18px;
+      width: 200%;
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold) 0px,
+        var(--gold) 28px,
+        transparent 28px,
+        transparent 56px
+      );
+      opacity: 0.55;
+      animation: roadMove 0.9s linear infinite;
+    }
+
+    @keyframes roadMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-56px); }
+    }
+
+    .moto-3d {
+      width: 170px;
+      height: 105px;
+      animation: motoBounce 0.65s ease-in-out infinite alternate;
+      filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.75));
+      z-index: 2;
+    }
+
+    @keyframes motoBounce {
+      0% { transform: translateY(0px) rotate(-1deg); }
+      100% { transform: translateY(-4px) rotate(1deg); }
+    }
+
+    .wheel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spin 0.45s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .speed-line {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light));
+      border-radius: 2px;
+      opacity: 0.6;
+      animation: wind 1.1s linear infinite;
+    }
+
+    .sl-1 { top: 28px; left: 10%; width: 45px; animation-delay: 0s; }
+    .sl-2 { top: 52px; left: 5%; width: 65px; animation-delay: 0.4s; }
+    .sl-3 { top: 76px; left: 15%; width: 35px; animation-delay: 0.7s; }
+
+    @keyframes wind {
+      0% { transform: translateX(120px); opacity: 0; }
+      40% { opacity: 0.7; }
+      100% { transform: translateX(-180px); opacity: 0; }
+    }
+
+    /* Tarjeta principal de descarga */
+    .card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .app-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .app-meta-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .app-meta-sub {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+    }
+
+    .version-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(163, 15, 37, 0.45);
+      border: 1px solid rgba(245, 197, 66, 0.4);
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: #f3e5e7;
+    }
+
+    .features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-gold {
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .btn-install {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #1a0508;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, #d99b16 100%);
+      box-shadow: 0 8px 24px rgba(245, 197, 66, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-install:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(245, 197, 66, 0.5);
+    }
+
+    .btn-install:active {
+      transform: scale(0.98);
+    }
+
+    .status-box {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(163, 15, 37, 0.25);
+      border: 1px solid rgba(245, 197, 66, 0.25);
+      color: #ffe8eb;
+      display: none;
+    }
+
+    .status-box.visible {
+      display: block;
+    }
+
+    .instructions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .os-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .os-box strong {
+      display: block;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      z-index: 2;
+    }
+
+    footer .brand-dev {
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="/" class="back-link">← Volver a La Pauli</a>
+    </nav>
+
+    <header class="brand-header">
+      <div class="app-icon-wrap">
+        <img src="/lapauli-192.png" alt="Logo La Pauli" />
+      </div>
+      <span class="badge">Centro de Descargas Oficial</span>
+      <h1>App La Pauli</h1>
+      <p class="subtitle">Instalá nuestra aplicación en tu celular para pedir más rápido y seguir tu envío en tiempo real.</p>
+    </header>
+
+    <!-- Animación Moto 3D -->
+    <div class="moto-stage" aria-hidden="true">
+      <div class="speed-line sl-1"></div>
+      <div class="speed-line sl-2"></div>
+      <div class="speed-line sl-3"></div>
+      <svg class="moto-3d" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff2e4c" />
+            <stop offset="55%" stop-color="#a30f25" />
+            <stop offset="100%" stop-color="#5c0512" />
+          </linearGradient>
+          <linearGradient id="goldMetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0a6" />
+            <stop offset="50%" stop-color="#f5c542" />
+            <stop offset="100%" stop-color="#9e6d05" />
+          </linearGradient>
+          <radialGradient id="tireGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="60%" stop-color="#1f1f24" />
+            <stop offset="100%" stop-color="#0a0a0c" />
+          </radialGradient>
+        </defs>
+
+        <!-- Caja Térmica Delivery -->
+        <rect x="28" y="24" width="46" height="38" rx="7" fill="url(#bodyRed)" stroke="url(#goldMetal)" stroke-width="2.5" />
+        <rect x="34" y="31" width="34" height="10" rx="3" fill="url(#goldMetal)" />
+        <text x="51" y="39" text-anchor="middle" fill="#150709" font-size="7.5" font-weight="900">LA PAULI</text>
+
+        <!-- Chasis y guardabarros -->
+        <path d="M55 68 L95 45 L142 45 L165 72 L135 84 L72 84 Z" fill="url(#bodyRed)" stroke="url(#goldMetal)" stroke-width="2" />
+        <!-- Asiento -->
+        <path d="M76 45 Q102 38 122 45 L118 52 L76 52 Z" fill="#1c0b0e" stroke="#f5c542" stroke-width="1.2" />
+        <!-- Manubrio y faro -->
+        <path d="M136 45 L148 25 L160 27" stroke="url(#goldMetal)" stroke-width="4" stroke-linecap="round" />
+        <ellipse cx="164" cy="48" rx="6" ry="9" fill="#fff5cc" />
+        <polygon points="170,44 215,34 215,62 170,52" fill="url(#goldMetal)" opacity="0.28" />
+
+        <!-- Escape dorado -->
+        <path d="M40 86 L92 80 L95 87 L40 92 Z" fill="url(#goldMetal)" />
+
+        <!-- Rueda Trasera -->
+        <g class="wheel-spin">
+          <circle cx="58" cy="92" r="22" fill="url(#tireGrad)" stroke="#333" stroke-width="2" />
+          <circle cx="58" cy="92" r="12" fill="none" stroke="url(#goldMetal)" stroke-width="3" />
+          <line x1="58" y1="80" x2="58" y2="104" stroke="#f5c542" stroke-width="2" />
+          <line x1="46" y1="92" x2="70" y2="92" stroke="#f5c542" stroke-width="2" />
+        </g>
+
+        <!-- Rueda Delantera -->
+        <g class="wheel-spin">
+          <circle cx="162" cy="92" r="22" fill="url(#tireGrad)" stroke="#333" stroke-width="2" />
+          <circle cx="162" cy="92" r="12" fill="none" stroke="url(#goldMetal)" stroke-width="3" />
+          <line x1="162" y1="80" x2="162" y2="104" stroke="#f5c542" stroke-width="2" />
+          <line x1="150" y1="92" x2="174" y2="92" stroke="#f5c542" stroke-width="2" />
+        </g>
+      </svg>
+      <div class="road"></div>
+    </div>
+
+    <!-- Tarjeta de Instalación -->
+    <main class="card">
+      <div class="app-meta">
+        <div>
+          <div class="app-meta-title">La Pauli · Cocina artesanal</div>
+          <div class="app-meta-sub">App oficial liviana (sin ocupar memoria)</div>
+        </div>
+        <span class="version-pill">v2.0 Oficial</span>
+      </div>
+
+      <ul class="features">
+        <li><span class="check-gold">★</span> Acceso directo desde tu pantalla de inicio</li>
+        <li><span class="check-gold">★</span> Pedidos rápidos de pastas, milanesas y empanadas</li>
+        <li><span class="check-gold">★</span> Seguimiento de envío propio en Solari y Mercedes</li>
+      </ul>
+
+      <button id="installBtn" class="btn-install" type="button">
+        <span>📲</span> Instalar Aplicación Ahora
+      </button>
+
+      <div id="statusBox" class="status-box"></div>
+
+      <div class="instructions-grid">
+        <div class="os-box">
+          <strong>🤖 Android (Chrome)</strong>
+          Tocá el botón dorado de arriba o abrí el menú <b>⋮</b> y elegí <b>«Instalar aplicación»</b>.
+        </div>
+        <div class="os-box">
+          <strong>🍎 iPhone / iPad (Safari)</strong>
+          Tocá el ícono <b>Compartir (□↑)</b> abajo y seleccioná <b>«Agregar a inicio»</b>.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    Hecho con amor, por <strong>La Pauli</strong> ♥<br />
+    Desarrollado por <span class="brand-dev">Global System Marcelo Muraña</span>
+  </footer>
+
+  <script>
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.innerHTML = '<span>⚡</span> Descargar e Instalar App';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      statusBox.textContent = '✅ ¡Listo! La Pauli ya quedó instalada en tu celular.';
+      statusBox.classList.add('visible');
+      installBtn.innerHTML = '<span>✓</span> Aplicación Instalada';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          statusBox.textContent = '⏳ Instalando La Pauli en tu pantalla de inicio...';
+          statusBox.classList.add('visible');
+        }
+        deferredPrompt = null;
+      } else {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIOS) {
+          statusBox.innerHTML = '📲 <b>En iPhone/iPad:</b> tocá el botón <b>Compartir (□↑)</b> en la barra inferior de Safari y elegí <b>«Agregar a inicio»</b>.';
+        } else {
+          statusBox.innerHTML = '📲 <b>Instalación manual:</b> abrí el menú del navegador (<b>⋮</b> arriba a la derecha) y tocá <b>«Instalar aplicación»</b> o <b>«Agregar a la pantalla principal»</b>. Si ya la instalaste, buscala entre tus apps.';
+        }
+        statusBox.classList.add('visible');
+      }
+    });
+  </script>
+</body>
+</html>
